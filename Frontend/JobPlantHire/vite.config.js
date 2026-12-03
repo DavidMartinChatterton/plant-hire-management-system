@@ -16,7 +16,9 @@ export default defineConfig({
       '/resourceList': 'http://localhost:5000',
       '/employeeList': 'http://localhost:5000',
       '/UOMList': 'http://localhost:5000',
-      '/lineStatusList': 'http://localhost:5000'
+      '/lineStatusList': 'http://localhost:5000',
+      '/orderTypeList':  'http://localhost:5000',
+      '/orderTypeDropdown':  'http://localhost:5000',
       
     },
   },

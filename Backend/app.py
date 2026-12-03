@@ -1,4 +1,11 @@
+from flask import Flask
+from flask_cors import CORS
 
+app = Flask(__name__)
+
+CORS(app, origins=["http://localhost:5173"])
+
+CORS(app)
 #import blueprints from .py modules
 from flask import Flask
 from customers import customer_bp
@@ -12,6 +19,7 @@ from employeeList import employeeList_bp
 from UOMList import UOMList_bp
 from lineStatusList import lineStatusList_bp
 from getOrderLines import getOrderLines_bp
+from orderTypeList import orderTypeList_bp
 
 print("USING POSTGRESQL BACKEND")
 app = Flask(__name__)
@@ -27,6 +35,7 @@ app.register_blueprint(employeeList_bp)
 app.register_blueprint(UOMList_bp)
 app.register_blueprint(lineStatusList_bp)
 app.register_blueprint(getOrderLines_bp)
+app.register_blueprint(orderTypeList_bp)
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)

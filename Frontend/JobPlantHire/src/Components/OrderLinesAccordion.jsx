@@ -4,6 +4,7 @@ import EmployeeDropdown from "./EmployeeDropdown.jsx";
 import UOMDropdown from "./UOMDropdown.jsx";
 import LineStatusDropdown from "./LineStatusDropdown.jsx";
 import SaveOrderLineRecord from "./SaveOrderLineRecord";
+import OrderTypeDropdown from "./OrderTypeDropdown.jsx"
 
 export default function OrderLinesAccordion({ selectedOrderId }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -13,10 +14,13 @@ export default function OrderLinesAccordion({ selectedOrderId }) {
   const [orderLineQty, setOrderLineQty] = useState("");
   const [orderLineUnitPrice, setOrderLineUnitPrice] = useState("");
   const [lineStatusId, setLineStatusId] = useState("");
+  const [orderTypeId, setOrderTypeId] = useState("");
   const [resourceId, setResourceId] = useState("");
   const [employeeId, setEmployeeId] = useState("");
   const [UOMId, setUOMId] = useState("");
   const [orderLineDate, setOrderLineDate] = useState("");
+  
+  console.log("Order type Id OLA", orderTypeId)
 
   return (
     <div>
@@ -47,6 +51,7 @@ export default function OrderLinesAccordion({ selectedOrderId }) {
           <EmployeeDropdown   value={employeeId}      onChange={setEmployeeId}/>      
           <UOMDropdown        value={UOMId}           onChange={setUOMId}/>           
           <LineStatusDropdown value={lineStatusId}    onChange={setLineStatusId}/>    
+          <OrderTypeDropdown  value={orderTypeId}     onChange={setOrderTypeId}/>    
 
           <div>
             <label htmlFor="orderLineDate">Line date: </label>
@@ -82,7 +87,7 @@ export default function OrderLinesAccordion({ selectedOrderId }) {
               onChange={(event) => setOrderLineQty(event.target.value)}
             />
           </div>
-           
+          
           <SaveOrderLineRecord 
             selectedOrderId={selectedOrderId}
             orderLineName={orderLineName}
@@ -90,6 +95,7 @@ export default function OrderLinesAccordion({ selectedOrderId }) {
             orderLineEmployee={employeeId}
             orderLineDate={orderLineDate}
             orderLineStatus={lineStatusId}
+            orderTypeId={orderTypeId}
             orderLineUOM={UOMId}
             orderLineUnitPrice={orderLineUnitPrice}
             orderLineQty={orderLineQty}

@@ -6,7 +6,8 @@ export default function SaveOrderLineRecord({
     orderLineResource, 
     orderLineEmployee, 
     orderLineDate, 
-    orderLineStatus, 
+    orderLineStatus,
+    orderTypeId, 
     orderLineUOM, 
     orderLineUnitPrice, 
     orderLineQty,
@@ -21,7 +22,7 @@ export default function SaveOrderLineRecord({
     async function handleSubmit(event) {
         event.preventDefault();
         setMessage("");
-
+        
         /* Confirm an order is selected */
         if (!selectedOrderId) {
             setMessage("Please select an order first.");
@@ -48,6 +49,7 @@ export default function SaveOrderLineRecord({
                     orderLineEmployee,
                     orderLineDate,
                     orderLineStatus,
+                    orderTypeId,
                     orderLineUOM,
                     orderLineUnitPrice,
                     orderLineQty

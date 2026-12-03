@@ -33,7 +33,7 @@ export default function OrderStatusDropdown( {value, onChange}) {
     loadOrderStatus();
   }, []);
   
-/* Get Order status for lookup - end*/
+/* Get Order status for lookup - end */
 return( 
 <div>
             <label htmlFor="orderStatus">OrderStatus:</label>
