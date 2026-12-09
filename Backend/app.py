@@ -20,6 +20,8 @@ from UOMList import UOMList_bp
 from lineStatusList import lineStatusList_bp
 from getOrderLines import getOrderLines_bp
 from orderTypeList import orderTypeList_bp
+from openOrderList import openOrderList_bp
+from saveOrderHeader import saveOrderHeader_bp
 
 print("USING POSTGRESQL BACKEND")
 app = Flask(__name__)
@@ -36,6 +38,8 @@ app.register_blueprint(UOMList_bp)
 app.register_blueprint(lineStatusList_bp)
 app.register_blueprint(getOrderLines_bp)
 app.register_blueprint(orderTypeList_bp)
+app.register_blueprint(openOrderList_bp)
+app.register_blueprint(saveOrderHeader_bp)
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)

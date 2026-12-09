@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import OrderHeaderAccordion from "./OrderHeaderAccordion";
 import OrderLinesAccordion from "./OrderLinesAccordion";
 import CustomerDropdown from "./CustomerDropdown";
 import OrderStatusDropdown from "./OrderStatusDropdown";
@@ -78,47 +79,13 @@ export default function CreateOrders() {
   /* Render the new-order form - start */
   return (
     <form onSubmit={handleSubmit}>
-      <div>
-        <label htmlFor="orderName">Order name: </label>
-        <input
-          id="orderName"
-          name="orderName"
-          type="text"
-          autoComplete="name"
-          placeholder="Enter order name"
-          value={orderName}
-          onChange={(event) => setOrderName(event.target.value)}
-        />
-      </div>
+      <div><OrderHeaderAccordion/></div>
+      
+     
+      
+      
 
-      <CustomerDropdown value={customerId} onChange={setCustomerId}/>           
-      <OrderStatusDropdown value={orderStatusId} onChange={setOrderStatusId}/>  
-
-      <div>
-        <label htmlFor="OrderDate">Order date:</label>
-        <input
-          id="OrderDate"
-          name="OrderDate"
-          type="date"
-          autoComplete="date"
-          value={OrderDate}
-          onChange={(event) => setOrderDate(event.target.value)}
-          required
-        />
-      </div>
-
-      <div>
-        <label htmlFor="orderNotes">Order text:</label>
-        <input
-          id="orderNotes"
-          name="orderNotes"
-          type="text"
-          value={orderNotes}
-          onChange={(event) => setOrderNotes(event.target.value)}
-          required
-        />
-      </div>
-
+      
       <button type="submit" disabled={isSubmitting}>
         {isSubmitting ? "Adding..." : "Create new order"}
       </button>

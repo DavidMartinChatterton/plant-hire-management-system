@@ -19,6 +19,8 @@ export default defineConfig({
       '/lineStatusList': 'http://localhost:5000',
       '/orderTypeList':  'http://localhost:5000',
       '/orderTypeDropdown':  'http://localhost:5000',
+      '/openOrdersDropdown': 'http://localhost:5000',
+      '/saveOrderHeader':  'http://localhost:5000',
       
     },
   },

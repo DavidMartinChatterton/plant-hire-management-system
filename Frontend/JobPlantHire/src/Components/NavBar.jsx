@@ -4,11 +4,7 @@ function NavBar() {
   return (
     <div>
         <nav className="main-nav">
-            <Link to='/CreateOrders'> Create orders </Link>
-            <Link to='/ManageOrders'> Manage orders </Link>
-           
-          
-
+            <Link to='/CreateOrders'> Order management </Link>
         </nav>
     </div>
   )

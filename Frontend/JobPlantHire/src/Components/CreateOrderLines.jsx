@@ -20,10 +20,6 @@ export default function CreateOrderLines() {
   /* For open order grid */
   const [selectedOrderId, setSelectedOrderId] = useState("");
   
-
-
-
-
   /* define line update elements */
   const [orderLineName, setOrderLineName] = useState("");
   const [orderLineResource, setOrderLineResource] = useState("");
