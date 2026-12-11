@@ -1,30 +1,43 @@
 import { useState } from "react";
 
-export default function SaveOrderLineRecord({ 
-    selectedOrderId, 
-    orderLineName, 
-    orderLineResource, 
-    orderLineEmployee, 
-    orderLineDate, 
+
+export default function SaveOrderLineRecord({
+    onOrderLineCreated,
+    orderTableId,
+    orderLineName,
+    orderLineResource,
+    orderLineDate,
     orderLineStatus,
-    orderTypeId, 
-    orderLineUOM, 
-    orderLineUnitPrice, 
+    orderTypeId,
+    orderLineUOM,
+    orderLineUnitPrice,
     orderLineQty,
     // Add setters if you want to reset form fields after saving
     setOrderLineName,
     setOrderLineQty
 }) {
+
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [message, setMessage] = useState("");
+
+    const orderLineCreated = new Date().toISOString();
+    const payload = {
+        orderLineCreated,
+        orderTableId,
+        orderLineName,
+        orderLineResource,
+        orderLineDate,
+        orderLineStatus,
+        orderTypeId,
+    };
 
     /* Submit the order line to the backend */
     async function handleSubmit(event) {
         event.preventDefault();
         setMessage("");
-        
+
         /* Confirm an order is selected */
-        if (!selectedOrderId) {
+        if (!orderTableId) {
             setMessage("Please select an order first.");
             return;
         }
@@ -34,19 +47,18 @@ export default function SaveOrderLineRecord({
             setMessage("Please enter an order line name.");
             return;
         }
-        
+
         setIsSubmitting(true);
-        console.log("About to save order line for order:", selectedOrderId);
 
         try {
             const response = await fetch("/new-order-line", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ 
-                    orderId: selectedOrderId,
+                body: JSON.stringify({
+                    onOrderLineCreated,
+                    orderTableId,
                     orderLineName,
                     orderLineResource,
-                    orderLineEmployee,
                     orderLineDate,
                     orderLineStatus,
                     orderTypeId,
@@ -70,10 +82,21 @@ export default function SaveOrderLineRecord({
             }
 
             setMessage(result.message || "New order line created successfully.");
-            
+
+            // Capture oder line create event
+            if (onOrderLineCreated) {
+                console.log("Order line created - triggering refresh");
+                onOrderLineCreated();
+            }
             // Optional: reset fields after successful save
             if (setOrderLineName) setOrderLineName("");
             if (setOrderLineQty) setOrderLineQty(0);
+
+            /* Record createsd callback ---> */
+            if (onOrderLineCreated) {
+                onOrderLineCreated();
+                /* Record createsd callback <--- */
+            }
 
         } catch (error) {
             setMessage(

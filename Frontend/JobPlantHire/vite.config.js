@@ -21,6 +21,7 @@ export default defineConfig({
       '/orderTypeDropdown':  'http://localhost:5000',
       '/openOrdersDropdown': 'http://localhost:5000',
       '/saveOrderHeader':  'http://localhost:5000',
+      '/getOrderLines': 'http://localhost:5000',
       
     },
   },

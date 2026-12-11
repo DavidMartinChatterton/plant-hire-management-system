@@ -66,7 +66,7 @@ def saveOrderRecord():
 
         return jsonify({
             "message": "New order created successfully",
-            "OrderTableId": newOrderId
+            "orderTableId": newOrderId
         }), 201
 
     except Exception as e:

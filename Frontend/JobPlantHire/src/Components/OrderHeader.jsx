@@ -3,8 +3,8 @@ import { useState } from "react";
 import CustomerDropdown from "./CustomerDropdown";
 import OrderStatusDropdown from "./OrderStatusDropdown";
 import OpenOrdersDropdown from "./OpenOrdersDropdown";
-import { SaveOrderHeaderService }  from "./SaveOrderHeaderService";
-
+import { SaveOrderHeaderService } from "./SaveOrderHeaderService";
+import OrderLinesAccordion from "./OrderLinesAccordion"
 
 export default function OrderHeader() {
     const [custTableId, setCustomerId] = useState("");
@@ -16,7 +16,6 @@ export default function OrderHeader() {
     const isNewOrder = orderTableId === "";
 
     const handleOrderSelected = (record) => {
-        console.log(record);
         setOrderTableId(record.orderTableId);
         setCustomerId(record.custTableId);
         setOrderStatusId(record.orderStatusId);
@@ -24,6 +23,7 @@ export default function OrderHeader() {
         setOrderDate(record.orderDate);
         setOrderNotes(record.orderNotes);
 
+    
     };
     /* Call save order service start ---> */
     const handleCreateOrder = async () => {
@@ -36,11 +36,12 @@ export default function OrderHeader() {
             orderNotes
         };
 
-        try {
+        try { 
             const data = await SaveOrderHeaderService(payload);
 
             console.log("Success:", data);
             setOrderTableId(data.orderTableId);
+            
 
         } catch (error) {
 
@@ -48,6 +49,7 @@ export default function OrderHeader() {
         }
     };
     /* Call save order service end   <--- */
+    
     return (
 
         <div className="OrderHeader">
@@ -104,6 +106,13 @@ export default function OrderHeader() {
                     Save order
                 </button>
             </div>
+            
+            <div>
+                <OrderLinesAccordion
+                    orderTableId={orderTableId} />
+            </div>
+
+
 
         </div>
 

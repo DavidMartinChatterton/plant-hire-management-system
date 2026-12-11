@@ -9,7 +9,6 @@ orderLinesGrid_bp = Blueprint("orderLines_grid", __name__)
 def get_orders(orderTableId):
     conn = get_connection()
     cursor = conn.cursor()
-
     try:
         cursor.execute(
             """
@@ -29,7 +28,6 @@ def get_orders(orderTableId):
             """,
             (orderTableId,)
         )
-
         # These are the value flask passes to react - the names must match on both sides
         order_line_table = [
             {
